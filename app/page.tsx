@@ -1,5 +1,6 @@
 "use client";
 
+import type { FormEvent } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 type Student = { id: string; sinif: string; ogrenci_kodu: string; ad_soyad: string };
@@ -63,7 +64,7 @@ export default function Home() {
     if (student) void loadNotes();
   }, [student, loadNotes]);
 
-  async function login(event: React.FormEvent<HTMLFormElement>) {
+  async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setLoginError("");
