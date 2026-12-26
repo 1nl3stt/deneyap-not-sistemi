@@ -23,6 +23,7 @@ export default function ApplicationsPage() {
     try {
       const response = await fetch("/api/admin", { cache: "no-store" });
       const payload = await response.json();
+      if (response.status === 401) { setLoggedIn(false); return; }
       if (!response.ok) throw new Error(payload.error || "Başvurular yüklenemedi.");
       setRequests(Array.isArray(payload.requests) ? payload.requests : []);
       setLoggedIn(true);
