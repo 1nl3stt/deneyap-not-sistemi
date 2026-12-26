@@ -9,10 +9,10 @@ const ADMIN_EMAIL = "blabla38489@gmail.com";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const fullName = typeof body?.fullName === "string" ? body.fullName.trim().replace(/\\s+/g, " ") : "";
+    const fullName = typeof body?.fullName === "string" ? body.fullName.trim().replace(/\s+/g, " ") : "";
     const studentCode = typeof body?.studentCode === "string" ? body.studentCode.trim() : "";
 
-    if (fullName.length < 3 || fullName.length > 100 || !/^[\\p{L}][\\p{L} .'-]+$/u.test(fullName)) {
+    if (fullName.length < 3 || fullName.length > 100 || !/^[\p{L}][\p{L} .'-]+$/u.test(fullName)) {
       return NextResponse.json({ error: "Lütfen geçerli bir ad soyad gir." }, { status: 400 });
     }
     if (!studentCode || studentCode.length > 128) {
@@ -42,12 +42,20 @@ export async function POST(request: Request) {
       try {
         const mail = await fetch("https://api.resend.com/emails", {
           method: "POST",
-          headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          headers: { Authorization: \`Bearer \${apiKey}\`, "Content-Type": "application/json" },
           body: JSON.stringify({
             from,
             to: [ADMIN_EMAIL],
             subject: "NotKanadı - Yeni hesap talebi",
-            text: `Yeni hesap talebi\\n\\nAd soyad: ${fullName}\\nÖğrenci kodu: ${studentCode}\\nTarih: ${new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}\\n\\nBu hesap otomatik oluşturulmadı. Öğrenciyi yönetici panelinden manuel ekle.`,
+            text: [
+              "Yeni hesap talebi",
+              "",
+              "Ad soyad: " + fullName,
+              "Öğrenci kodu: " + studentCode,
+              "Tarih: " + new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
+              "",
+              "Bu hesap otomatik oluşturulmadı. Öğrenciyi manuel ekle."
+            ].join("\n"),
           }),
         });
         emailSent = mail.ok;
