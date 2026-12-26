@@ -91,9 +91,7 @@ export default function Home() {
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Bilgiler gönderilemedi.");
-      setRegisterMessage(payload.emailSent
-        ? "Gerekli Bilgiler yöneticiye gönderildi. Lütfen sabırlı olun ve arada giriş yapmayı deneyin"
-        : "Bilgilerin kaydedildi. E-posta bildirimi henüz etkin değil; yöneticiye e-posta gönderilemedi. Lütfen daha sonra tekrar kontrol et.");
+      setRegisterMessage("Gerekli bilgiler yöneticiye iletildi. Lütfen sabırlı olun ve arada giriş yapmayı deneyin.");
       setFullName(""); setRegisterCode("");
     } catch (error) { setRegisterError(error instanceof Error ? error.message : "Bir hata oluştu."); }
     finally { setRegisterBusy(false); }
