@@ -49,6 +49,7 @@ Vercel Project Settings → Environment Variables bölümüne ekle:
 
 - `NEXT_PUBLIC_SUPABASE_URL`: Supabase Project URL
 - `SUPABASE_SERVICE_ROLE_KEY`: Supabase service-role key (**gizli tut; istemciye gönderilmez**)
+- `AUTH_SESSION_SECRET`: Öğrenci oturumlarını imzalamak için en az 32 baytlık rastgele gizli anahtar
 - `SYNC_SECRET_KEY`: Bilgisayar scripti ve Vercel arasında ortak, uzun ve rastgele gizli anahtar
 - `GROQ_API_KEY`: Groq anahtarı (tercih edilen sağlayıcı)
 - `OPENROUTER_API_KEY`: Groq kullanılmıyorsa OpenRouter anahtarı
@@ -94,8 +95,9 @@ Başarılı istek `201` döndürür ve oluşturulan notun kimliğini verir. İst
 
 ## API uçları
 
-- `POST /api/login`: sınıf ve öğrenci kodunu doğrular.
-- `GET /api/notes`: not listesini döndürür.
+- `POST /api/login`: sınıf ve öğrenci kodunu doğrular, HttpOnly oturum çerezi oluşturur.
+- `GET /api/login`: geçerli oturumu kontrol eder; `DELETE /api/login` oturumu kapatır.
+- `GET /api/notes`: yalnızca geçerli oturumu olan öğrencilere not listesini döndürür.
 - `POST /api/json-receiver`: imzalı ham JSON'u alır, AI ile işler ve Supabase'e kaydeder.
 
 ## Derleme
