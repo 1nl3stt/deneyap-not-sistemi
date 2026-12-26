@@ -69,7 +69,7 @@ export async function POST(request: Request) {
         const mail = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: {
-            Authorization: \`Bearer \${apiKey}\`,
+            Authorization: "Bearer " + apiKey,
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
                 }),
               "",
               "Bu hesap otomatik oluşturulmadı. Öğrenciyi manuel ekle.",
-            ].join("\n"),
+            ].join(String.fromCharCode(10)),
           }),
         });
 
