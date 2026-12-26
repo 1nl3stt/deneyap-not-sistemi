@@ -47,7 +47,7 @@ export function adminCookieOptions() {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict" as const,
-    path: "/applications",
+    path: "/",
     maxAge: MAX_AGE,
   };
 }
