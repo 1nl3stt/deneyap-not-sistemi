@@ -159,7 +159,7 @@ export default function Home() {
         <div className="topline"><div><div className="eyebrow">ÖĞRENME ALANIN</div><h1 className="page-title">Bugün ne öğreniyoruz?</h1><div className="page-subtitle">Notlarını keşfet, test çöz ve ilerlemeni gör.</div></div><div className="count-pill">{notes.length} ders notu</div></div>
         <section className="welcome-strip"><div><span className="strip-kicker">KÜÇÜK ADIMLAR, GÜZEL SONUÇLAR</span><h2>Hazırsan başlayalım.</h2><p>Bir konu seç, notlarını oku ve öğrendiklerini sorularla pekiştir.</p></div><div className="strip-illustration" aria-hidden="true">✎</div></section>
         <div className="section-heading"><div><h2>Ders kategorileri</h2><p>Çalışmak istediğin dersi seç.</p></div></div>
-        <div className="category-row">{lessons.map((lesson, i) => <button key={lesson} className={`category-card ${selectedLesson === lesson ? "chosen" : ""}`} onClick={() => { setSelectedLesson(lesson); setSelectedTopic("Tümü"); }}>
+        <div className="category-row">{lessons.map((lesson) => <button key={lesson} className={`category-card ${selectedLesson === lesson ? "chosen" : ""}`} onClick={() => { setSelectedLesson(lesson); setSelectedTopic("Tümü"); }}>
           <span className="category-icon">{lesson === "Tümü" ? "▦" : ["Matematik","Fen Bilimleri","Fizik","Kimya","Biyoloji","Türkçe","Tarih","İngilizce"].includes(lesson) ? "✎" : "▤"}</span><strong>{lesson === "Tümü" ? "Tüm dersler" : lesson}</strong><small>{lesson === "Tümü" ? notes.length + " not" : notes.filter(n => n.ders === lesson).length + " not"}</small>
         </button>)}</div>
         <div className="section-heading topic-heading"><div><h2>Konular ve notlar</h2><p>Bir nota dokunarak ayrıntıları aç.</p></div></div>
