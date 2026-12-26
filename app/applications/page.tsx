@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
 type Application = {
@@ -98,7 +99,7 @@ export default function ApplicationsPage() {
           </div>}
           <button className="secondary-button refresh-button" type="button" onClick={() => void loadRequests()} disabled={loading}>↻ Yenile</button>
         </>}
-        <a className="applications-home-link" href="/">← NotKanadı ana sayfası</a>
+        <Link className="applications-home-link" href="/">← NotKanadı ana sayfası</Link>
       </section>
     </main>
   );
