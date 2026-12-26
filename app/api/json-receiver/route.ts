@@ -79,7 +79,7 @@ ${JSON.stringify(rawData)}`;
     ? "https://api.groq.com/openai/v1/chat/completions"
     : "https://openrouter.ai/api/v1/chat/completions";
   const apiKey = isGroq ? process.env.GROQ_API_KEY! : process.env.OPENROUTER_API_KEY!;
-  const model = isGroq ? "llama-3.3-70b-versatile" : "meta-llama/llama-3.3-70b-instruct";
+  const model = isGroq ? "openai/gpt-oss-120b" : "meta-llama/llama-3.3-70b-instruct";
 
   const response = await fetch(endpoint, {
     method: "POST",
