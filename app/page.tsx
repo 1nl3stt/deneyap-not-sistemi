@@ -3,7 +3,7 @@
 import type { FormEvent } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-type Student = { id: string; sinif: string; ogrenci_kodu: string; ad_soyad: string };
+type Student = { id: string; sinif: string; ad_soyad: string };
 type Question = { soru: string; secenekler: string[]; dogru_cevap: string; cozum: string };
 type Term = { terim: string; aciklama: string };
 type Note = {
@@ -12,7 +12,6 @@ type Note = {
   sorular: Question[]; olusturulma_tarihi: string;
 };
 
-const SESSION_KEY = "notkanadi_ogrenci";
 
 function Brand() {
   return (
@@ -53,11 +52,16 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const saved = localStorage.getItem(SESSION_KEY);
-    if (saved) {
-      try { setStudent(JSON.parse(saved) as Student); }
-      catch { localStorage.removeItem(SESSION_KEY); }
-    }
+    let active = true;
+    fetch("/api/login", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        const payload = await response.json();
+        return payload.student as Student;
+      })
+      .then((value) => { if (active && value) setStudent(value); })
+      .catch(() => { /* Oturum yoksa giriş ekranında kal. */ });
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -77,7 +81,6 @@ export default function Home() {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Giriş yapılamadı.");
       const value = payload.student as Student;
-      localStorage.setItem(SESSION_KEY, JSON.stringify(value));
       setStudent(value);
     } catch (error) {
       setLoginError(error instanceof Error ? error.message : "Bir hata oluştu.");
@@ -86,11 +89,14 @@ export default function Home() {
     }
   }
 
-  function logout() {
-    localStorage.removeItem(SESSION_KEY);
-    setStudent(null);
-    setSelectedNote(null);
-    setNotes([]);
+  async function logout() {
+    try {
+      await fetch("/api/login", { method: "DELETE" });
+    } finally {
+      setStudent(null);
+      setSelectedNote(null);
+      setNotes([]);
+    }
   }
 
   const lessons = useMemo(() => ["Tümü", ...Array.from(new Set(notes.map((n) => n.ders)))], [notes]);
@@ -142,7 +148,7 @@ export default function Home() {
           </nav>
         </div>
         <div className="profile">
-          <div><div className="profile-name">{student.ad_soyad}</div><div className="profile-meta">{student.sinif} · {student.ogrenci_kodu}</div></div>
+          <div><div className="profile-name">{student.ad_soyad}</div><div className="profile-meta">{student.sinif}</div></div>
           <button className="logout" onClick={logout}>Çıkış yap</button>
         </div>
       </aside>
