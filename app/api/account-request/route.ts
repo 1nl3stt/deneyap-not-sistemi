@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const fullName =
       typeof body?.fullName === "string"
-        ? body.fullName.trim().replace(/\\s+/g, " ")
+        ? body.fullName.trim().replace(/\s+/g, " ")
         : "";
     const studentCode =
       typeof body?.studentCode === "string" ? body.studentCode.trim() : "";
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     if (
       fullName.length < 3 ||
       fullName.length > 100 ||
-      !/^[\\p{L}][\\p{L} .'-]+$/u.test(fullName)
+      !/^[\p{L}][\p{L} .'-]+$/u.test(fullName)
     ) {
       return NextResponse.json(
         { error: "Lütfen geçerli bir ad soyad gir." },
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
         const mail = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${apiKey}`,
+            Authorization: \`Bearer \${apiKey}\`,
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
                 }),
               "",
               "Bu hesap otomatik oluşturulmadı. Öğrenciyi manuel ekle.",
-            ].join("\\n"),
+            ].join("\n"),
           }),
         });
 
